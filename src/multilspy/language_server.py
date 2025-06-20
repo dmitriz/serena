@@ -36,6 +36,7 @@ from .multilspy_exceptions import MultilspyException
 from .multilspy_logger import MultilspyLogger
 from .multilspy_utils import FileUtils, PathUtils, TextUtils
 from .type_helpers import ensure_all_methods_implemented
+import fickling
 
 # Serena dependencies
 # We will need to watch out for circular imports, but it's probably better to not
@@ -1406,7 +1407,7 @@ class LanguageServer:
         self.logger.log(f"Loading document symbols cache from {self._cache_path}", logging.INFO)
         with open(self._cache_path, "rb") as f:
             try:
-                self._document_symbols_cache = pickle.load(f)
+                self._document_symbols_cache = fickling.load(f)
             except:
                 # cache often becomes corrupt, so just skip loading it
                 pass
