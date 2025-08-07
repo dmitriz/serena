@@ -18,6 +18,7 @@ from multilspy.lsp_protocol_handler.server import ProcessLaunchInfo
 from multilspy.lsp_protocol_handler.lsp_types import InitializeParams
 from multilspy.multilspy_config import MultilspyConfig
 from multilspy.multilspy_utils import PlatformUtils, PlatformId
+from security import safe_command
 
 # Platform-specific imports
 if os.name != 'nt':  # Unix-like systems
@@ -98,7 +99,7 @@ class TypeScriptLanguageServer(LanguageServer):
                     user = pwd.getpwuid(os.getuid()).pw_name
                     subprocess_kwargs['user'] = user
 
-                subprocess.run(dependency["command"], **subprocess_kwargs)
+                safe_command.run(subprocess.run, dependency["command"], **subprocess_kwargs)
 
         tsserver_executable_path = os.path.join(tsserver_ls_dir, "node_modules", ".bin", "typescript-language-server")
 
