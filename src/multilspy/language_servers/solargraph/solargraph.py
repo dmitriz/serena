@@ -20,6 +20,7 @@ from multilspy.lsp_protocol_handler.lsp_types import InitializeParams
 from multilspy.multilspy_config import MultilspyConfig
 from multilspy.multilspy_utils import FileUtils
 from multilspy.multilspy_utils import PlatformUtils, PlatformId
+from security import safe_command
 
 
 class Solargraph(LanguageServer):
@@ -73,7 +74,7 @@ class Solargraph(LanguageServer):
             result = subprocess.run(["gem", "list", "^solargraph$", "-i"], check=False, capture_output=True, text=True, cwd=repository_root_path)
             if result.stdout.strip() == "false":
                 logger.log("Installing Solargraph...", logging.INFO)
-                subprocess.run(dependency["installCommand"].split(), check=True, capture_output=True, cwd=repository_root_path)
+                safe_command.run(subprocess.run, dependency["installCommand"].split(), check=True, capture_output=True, cwd=repository_root_path)
         except subprocess.CalledProcessError as e:
             raise RuntimeError(f"Failed to check or install Solargraph. {e.stderr}")
 

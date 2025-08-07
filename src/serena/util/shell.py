@@ -2,6 +2,7 @@ import os
 import subprocess
 
 from pydantic import BaseModel
+from security import safe_command
 
 
 class ShellCommandResult(BaseModel):
@@ -23,8 +24,7 @@ def execute_shell_command(command: str, cwd: str | None = None, capture_stderr: 
     if cwd is None:
         cwd = os.getcwd()
 
-    process = subprocess.Popen(
-        command,
+    process = safe_command.run(subprocess.Popen, command,
         shell=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE if capture_stderr else None,
